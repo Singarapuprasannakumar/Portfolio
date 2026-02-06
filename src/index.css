@@ -1,0 +1,142 @@
+/*
+  Personal Portfolio Theme & Deployment Notes
+  -------------------------------------------
+  Theme Colors (Purple & White):
+    --primary: #7c3aed;        (purple-600)
+    --primary-light: #c4b5fd;  (purple-300)
+    --primary-dark: #5b21b6;   (purple-800)
+    --secondary: #ec4899;      (pink-500)
+    --bg: #ffffff;             (white)
+
+  Deployment Steps (Vercel):
+    1. Create a GitHub repo and push code.
+    2. Sign in to Vercel and import the repo.
+    3. Ensure Framework Preset: Vite, Build: `npm run build`, Output: `dist`.
+    4. Configure environment variables (if any) and deploy.
+
+  Note: This comment is intentionally placed here to help designers and maintainers
+  quickly find the color tokens and deploy steps for a beautiful, consistent theme.
+*/
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+
+  --color-primary: #7c3aed;
+  --color-primary-light: #a78bfa;
+  --color-primary-dark: #4c1d95;
+  --color-primary-vibrant: #8b5cf6;
+
+  --color-secondary: #f472b6;
+  --color-secondary-dark: #db2777;
+
+  --color-dark: #0f172a;
+  --color-dark-lighter: #1e293b;
+
+  --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.5);
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased text-gray-900 bg-gray-50;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+
+  /* Reusable layout helpers */
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-24;
+  }
+
+  .section-center {
+    @apply max-w-4xl mx-auto text-center;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-5xl font-bold text-gray-900 mb-4;
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-gray-600 max-w-2xl mx-auto text-lg;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 shadow-glow;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all bg-white text-gray-800 border border-gray-200 px-6 py-3 shadow-sm;
+  }
+
+  /* Card helper */
+  .card {
+    @apply p-6 rounded-2xl bg-white shadow-card border border-gray-100;
+  }
+
+  /* Small utility for centered content */
+  .center-flex {
+    @apply flex items-center justify-center;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  .bg-glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20;
+  }
+
+  /* Animations used by components */
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Helpful animation utilities that reference the keyframes */
+  .animate-spin-slow {
+    animation: spin 10s linear infinite;
+  }
+
+  .animate-gradient {
+    animation: gradient 3s ease-in-out infinite;
+    background-size: 200% 200%;
+  }
+}
